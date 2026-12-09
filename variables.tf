@@ -9,6 +9,11 @@ Optional:
     - key_version
     - managed_hsm_key_id
     - user_identity
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +23,12 @@ EOT
     key_version        = optional(string)
     managed_hsm_key_id = optional(string)
     user_identity      = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

@@ -7,5 +7,15 @@ resource "azurerm_kusto_cluster_customer_managed_key" "kusto_cluster_customer_ma
   key_version        = each.value.key_version
   managed_hsm_key_id = each.value.managed_hsm_key_id
   user_identity      = each.value.user_identity
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
