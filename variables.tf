@@ -33,6 +33,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.kusto_cluster_customer_managed_keys : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.cluster_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.kusto_cluster_customer_managed_keys : (
+        v.key_vault_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.key_vault_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.kusto_cluster_customer_managed_keys : (
         v.key_name == null || (length(v.key_name) > 0)
       )
     ])
@@ -46,6 +62,14 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.kusto_cluster_customer_managed_keys : (
+        v.user_identity == null || (can(regex("^(/[^/]+/[^/]+)+$", v.user_identity)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
